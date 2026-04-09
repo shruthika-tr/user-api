@@ -12,6 +12,17 @@ from controllers.department_controller import *
 
 app = Flask(__name__)
 
+# =========================
+# DEMO HOME PAGE (Browser-friendly)
+# =========================
+@app.route("/", methods=["GET"])
+def home():
+    return """
+    <h2>User API is deployed successfully!</h2>
+    <p>Use POST /login with JSON: {"username":"admin","password":"admin"}</p>
+    <p>Check /users and /departments endpoints with JWT token.</p>
+    <p>Adminer (DB UI) available at <a href='/adminer'>http://YOUR_EC2_IP:8080</a></p>
+    """
 
 # -------------------------
 # LOGIN API
@@ -43,7 +54,6 @@ def login():
 
     return jsonify({"token":token})
 
-
 # =========================
 # USER APIs
 # =========================
@@ -55,20 +65,17 @@ def login():
 def create_user():
     return create_user_controller()
 
-
 # GET ALL USERS
 @app.route("/users",methods=["GET"])
 @token_required
 def get_users():
     return get_users_controller()
 
-
 # GET USER BY ID
 @app.route("/users/<int:id>",methods=["GET"])
 @token_required
 def get_user(id):
     return get_user_by_id_controller(id)
-
 
 # UPDATE USER
 @app.route("/users/<int:id>",methods=["PUT"])
@@ -77,14 +84,12 @@ def get_user(id):
 def update_user(id):
     return update_user_controller(id)
 
-
 # DELETE USER
 @app.route("/users/<int:id>",methods=["DELETE"])
 @token_required
 @admin_required
 def delete_user(id):
     return delete_user_controller(id)
-
 
 # =========================
 # DEPARTMENT APIs
@@ -97,20 +102,17 @@ def delete_user(id):
 def create_dept():
     return create_department()
 
-
 # GET ALL
 @app.route("/departments",methods=["GET"])
 @token_required
 def get_dept():
     return get_departments()
 
-
 # GET BY ID
 @app.route("/departments/<int:id>",methods=["GET"])
 @token_required
 def get_dept_by_id(id):
     return get_department(id)
-
 
 # UPDATE
 @app.route("/departments/<int:id>",methods=["PUT"])
@@ -119,7 +121,6 @@ def get_dept_by_id(id):
 def update_dept(id):
     return update_department(id)
 
-
 # DELETE
 @app.route("/departments/<int:id>",methods=["DELETE"])
 @token_required
@@ -127,6 +128,5 @@ def update_dept(id):
 def delete_dept(id):
     return delete_department(id)
 
-
 if __name__ == "__main__":
-    app.run(host="0.0.0.0",port=5000)
+    app.run(host="0.0.0.0", port=5000)
